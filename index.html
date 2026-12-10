@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kedatangan Supplier Delica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F6F5; --card:#FFFFFF; --ink:#0B1B33; --muted:#586577; --line:#D9DEDC;
+    --main:#0F766E; --main-d:#0A4F4A; --main-bg:#E3F2F0;
+    --ok:#2E7D32; --ok-bg:#E8F3E9; --short:#C98400; --short-bg:#FFF4DB; --none:#B3001B; --none-bg:#FBEAEC;
+    --body:'Lexend','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font:400 15px/1.45 var(--body);-webkit-text-size-adjust:100%}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--main-d);outline-offset:2px}
+  header{background:var(--main);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:5}
+  .top{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto}
+  .ttl{flex:1 1 auto;min-width:0}
+  h1{font:600 20px/1.15 var(--body);margin:0}
+  .sync{display:flex;align-items:center;gap:6px;font-size:12.5px;opacity:.9;margin-top:2px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#7CE3A1;flex:none}
+  .dot.busy{background:#FFC400}.dot.err{background:#FF8A8A}
+  #syncTxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .upbtn{background:#fff;color:var(--main-d);border:0;border-radius:10px;padding:10px 14px;font-weight:600;min-height:44px;flex:none}
+  main{max-width:900px;margin:0 auto;padding:14px 14px 80px}
+  .tools{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .row2{display:flex;gap:8px}
+  select.date,input.search{min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+  select.date{flex:0 0 auto;max-width:55%}
+  input.search{flex:1;min-width:0}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+  .chip[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat b{display:block;font:600 24px/1.1 var(--body)}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  .stat.ok b{color:var(--ok)}.stat.short b{color:var(--short)}.stat.none b{color:var(--none)}
+  .dateh{font-weight:600;margin:0 0 10px;color:var(--main-d)}
+  .sup{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .sup>h3{margin:0;padding:12px 14px;background:var(--main-bg);font:600 15px/1.3 var(--body);display:flex;justify-content:space-between;gap:10px}
+  .sup>h3 small{font-weight:400;color:var(--muted);white-space:nowrap}
+  .po{padding:10px 14px;border-top:1px solid var(--line)}
+  .poh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pon{font-weight:600}
+  .pill{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.short{background:var(--short-bg);color:var(--short)}.pill.none{background:var(--none-bg);color:var(--none)}
+  .who{font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+  .who .nv{color:var(--short);font-weight:500}
+  .it{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed var(--line);font-size:14px}
+  .it:first-of-type{border-top:0}
+  .it .nm{overflow-wrap:anywhere}
+  .it .q{white-space:nowrap;font-weight:600;text-align:right}
+  .it.short{background:var(--short-bg);margin:0 -14px;padding:5px 14px;border-left:4px solid var(--short)}
+  .it.none{background:var(--none-bg);margin:0 -14px;padding:5px 14px;border-left:4px solid var(--none)}
+  .it.short .q{color:var(--short)}.it.none .q{color:var(--none)}
+  .it small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+  .empty-box{padding:28px 16px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px}
+  dialog{border:0;border-radius:14px;padding:20px;width:min(460px,94vw);max-height:90vh;overflow:auto}
+  dialog::backdrop{background:rgba(10,20,15,.5)}
+  dialog h3{font:600 20px var(--body);margin:0 0 12px}
+  .f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+  .f span{font-size:13px;color:var(--muted)}
+  .f input{padding:10px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:#fff;width:100%}
+  .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+  .btn{padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;min-height:44px}
+  .btn.pri{background:var(--main);border-color:var(--main);color:#fff}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .msg{font-size:13.5px;min-height:18px;margin:6px 0}
+  .msg.err{color:var(--none)}.msg.okk{color:var(--ok)}
+  .prev{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}
+  .prev ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+  @media(max-width:639px){
+    dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0}
+    .acts .btn{flex:1}
+    select.date{max-width:48%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="ttl">
+      <h1>Kedatangan Supplier</h1>
+      <div class="sync"><span class="dot busy" id="dot"></span><span id="syncTxt">Memuat…</span></div>
+    </div>
+    <button class="upbtn" id="upBtn" type="button">Upload file</button>
+  </div>
+</header>
+<main>
+  <div class="tools">
+    <div class="row2">
+      <select class="date" id="dateSel" aria-label="Pilih tanggal"></select>
+      <input class="search" id="q" type="search" placeholder="Cari supplier, PO, atau barang" aria-label="Cari">
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="view"></div>
+</main>
+
+<dialog id="upDlg">
+  <h3>Upload file RCV DAILY</h3>
+  <p class="msg" style="color:var(--muted);margin-top:0">Hanya baris departemen DELICA yang dibaca, departemen lain diabaikan. Satu tanggal hanya bisa diupload satu kali.</p>
+  <label class="f"><span>Kunci admin</span><input id="upPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Masukkan kunci"></label>
+  <label class="f"><span>File Excel (.xlsx)</span><input id="upFile" type="file" accept=".xlsx,.xls"></label>
+  <div id="upPrev"></div>
+  <div class="msg" id="upMsg"></div>
+  <div class="acts">
+    <button class="btn" id="upCancel" type="button">Tutup</button>
+    <button class="btn pri" id="upSend" type="button" disabled>Upload dan kirim ke WhatsApp</button>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+// URL Web App Apps Script (berakhiran /exec), sama dengan webapp STOCK BARANG
+const API_URL = 'https://script.google.com/macros/s/AKfycbyVfp5GwPTdiMOe6zFhVGrci_5vQ7B6RPafR0I8ssutUssZBy6RNV0l-D7tImg7fTH0qg/exec';
+async function call(fn, ...args){
+  // tanpa header khusus agar browser tidak mengirim preflight (CORS) ke Apps Script
+  const r = await fetch(API_URL, { method:'POST', body: JSON.stringify({ fn, args }) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Terjadi kesalahan di server');
+  return j.data;
+}
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (Math.round((n ?? 0) * 100) / 100).toLocaleString('id-ID');
+const S = { dates:[], date:'', items:[], filter:'all', q:'', loaded:false };
+const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function dateLabel(d){
+  const p = String(d).split('-').map(Number);
+  const dt = new Date(Date.UTC(p[0], p[1]-1, p[2], 12));
+  return HARI[dt.getUTCDay()] + ', ' + p[2] + ' ' + BULAN[p[1]-1] + ' ' + p[0];
+}
+function sync(state, txt){ $('#dot').className = 'dot ' + (state||''); $('#syncTxt').textContent = txt; }
+
+/* ---------- status dan pengelompokan (sama dengan aturan di server) ---------- */
+const itemStatus = o => (o.qRcv <= 0 && o.qOrder > 0) ? 'none' : (o.qRcv < o.qOrder ? 'short' : 'ok');
+function groupItems(items){
+  const sup = new Map();
+  items.forEach(o => {
+    if (!sup.has(o.supplier)) sup.set(o.supplier, new Map());
+    const m = sup.get(o.supplier);
+    if (!m.has(o.po)) m.set(o.po, []);
+    m.get(o.po).push(o);
+  });
+  return [...sup.keys()].sort().map(name => ({
+    supplier: name,
+    pos: [...sup.get(name).keys()].sort().map(po => {
+      const its = sup.get(name).get(po), st = its.map(itemStatus);
+      const status = st.every(x => x === 'none') ? 'none' : (st.some(x => x !== 'ok') ? 'short' : 'ok');
+      return { po, items: its, status };
+    })
+  }));
+}
+const STATUS_TXT = { ok:'Lengkap', short:'Kurang kirim', none:'Tidak datang' };
+
+/* ---------- tampilan ---------- */
+function renderChips(){
+  const defs = [['all','Semua'],['short','Kurang kirim'],['none','Tidak datang'],['ok','Lengkap']];
+  $('#chips').innerHTML = defs.map(([k, t]) => '<button class="chip" data-f="' + k + '" aria-pressed="' + (S.filter === k) + '">' + t + '</button>').join('');
+}
+function render(){
+  renderChips();
+  const v = $('#view');
+  if (!S.loaded){ v.innerHTML = '<div class="empty-box">Memuat data…</div>'; return; }
+  if (!S.dates.length){ v.innerHTML = '<div class="empty-box">Belum ada data kedatangan. Admin bisa mengupload file RCV DAILY lewat tombol Upload file.</div>'; return; }
+  const groups = groupItems(S.items);
+  const all = groups.flatMap(g => g.pos);
+  const cnt = s => all.filter(p => p.status === s).length;
+  const unver = all.filter(p => p.items.some(o => !o.verif)).length;
+  const q = S.q.trim().toLowerCase();
+  const shown = groups.map(g => {
+    const supHit = !q || g.supplier.toLowerCase().includes(q);
+    const pos = g.pos.filter(p => (S.filter === 'all' || p.status === S.filter) &&
+      (supHit || p.po.toLowerCase().includes(q) || p.items.some(o => o.name.toLowerCase().includes(q) || o.sku.toLowerCase().includes(q))));
+    return { supplier: g.supplier, pos };
+  }).filter(g => g.pos.length);
+  let h = '<div class="dateh">' + esc(dateLabel(S.date)) + '</div><div class="stats">' +
+    '<div class="stat"><b>' + groups.length + '</b><span>supplier</span></div>' +
+    '<div class="stat"><b>' + all.length + '</b><span>PO</span></div>' +
+    '<div class="stat ok"><b>' + cnt('ok') + '</b><span>PO lengkap</span></div>' +
+    '<div class="stat short"><b>' + cnt('short') + '</b><span>PO kurang kirim</span></div>' +
+    '<div class="stat none"><b>' + cnt('none') + '</b><span>PO tidak datang</span></div>' +
+    '<div class="stat"><b>' + unver + '</b><span>PO belum diverifikasi</span></div></div>';
+  if (!shown.length) h += '<div class="empty-box">Tidak ada data yang cocok.</div>';
+  shown.forEach(g => {
+    h += '<section class="sup"><h3><span>' + esc(g.supplier) + '</span><small>' + g.pos.length + ' PO</small></h3>';
+    g.pos.forEach(p => {
+      const rec = [...new Set(p.items.map(o => o.receiving).filter(Boolean))].join(', ');
+      const ver = [...new Set(p.items.map(o => o.verif).filter(Boolean))].join(', ');
+      const unv = p.items.some(o => !o.verif);
+      h += '<div class="po"><div class="poh"><span class="pon">PO ' + esc(p.po) + '</span><span class="pill ' + p.status + '">' + STATUS_TXT[p.status] + '</span></div>' +
+        '<div class="who">Terima: ' + esc(rec || '-') + ' &middot; ' + (ver && !unv ? 'Verifikasi: ' + esc(ver) : '<span class="nv">Belum diverifikasi</span>') + '</div>';
+      p.items.forEach(o => {
+        const st = itemStatus(o);
+        const qty = st === 'ok' ? fmt(o.qRcv) : fmt(o.qRcv) + ' dari ' + fmt(o.qOrder) + '<small>' + (st === 'none' ? 'tidak datang' : 'kurang ' + fmt(o.qOrder - o.qRcv)) + '</small>';
+        h += '<div class="it ' + st + '"><span class="nm">' + (st === 'ok' ? '' : (st === 'none' ? '&#10060; ' : '&#9888;&#65039; ')) + esc(o.name) + '</span><span class="q">' + qty + '</span></div>';
+      });
+      h += '</div>';
+    });
+    h += '</section>';
+  });
+  v.innerHTML = h;
+}
+
+/* ---------- memuat data ---------- */
+async function loadDates(select){
+  sync('busy', 'Memuat…');
+  try{
+    S.dates = await call('kedDates') || [];
+    $('#dateSel').innerHTML = S.dates.map(d => '<option value="' + esc(d.date) + '">' + esc(dateLabel(d.date)) + '</option>').join('');
+    if (select && S.dates.some(d => d.date === select)) S.date = select;
+    else if (!S.dates.some(d => d.date === S.date)) S.date = S.dates[0] ? S.dates[0].date : '';
+    $('#dateSel').value = S.date;
+    $('#dateSel').hidden = !S.dates.length;
+    if (S.date) await loadDay(); else { S.items = []; S.loaded = true; render(); sync('', 'Belum ada data'); }
+  }catch(e){ S.loaded = true; render(); sync('err', 'Gagal memuat: ' + (e.message || e)); }
+}
+async function loadDay(){
+  sync('busy', 'Memuat…');
+  try{
+    S.items = await call('kedGet', S.date) || [];
+    S.loaded = true; render();
+    sync('', S.items.length + ' barang, ' + S.dates.length + ' tanggal tersimpan');
+  }catch(e){ S.loaded = true; render(); sync('err', 'Gagal memuat: ' + (e.message || e)); }
+}
+$('#dateSel').addEventListener('change', e => { S.date = e.target.value; S.loaded = false; render(); loadDay(); });
+$('#q').addEventListener('input', e => { S.q = e.target.value; render(); });
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b){ S.filter = b.dataset.f; render(); } });
+
+/* ---------- upload file RCV DAILY (admin) ---------- */
+const U = { rows:null, date:'', busy:false };
+const MONTH_RE = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/;
+function toISO(v){
+  if (v instanceof Date && !isNaN(v)) return v.getFullYear() + '-' + String(v.getMonth()+1).padStart(2,'0') + '-' + String(v.getDate()).padStart(2,'0');
+  if (typeof v === 'number' && v > 20000){                       // nomor seri tanggal Excel
+    const d = new Date(Math.round((v - 25569) * 86400000));
+    return d.getUTCFullYear() + '-' + String(d.getUTCMonth()+1).padStart(2,'0') + '-' + String(d.getUTCDate()).padStart(2,'0');
+  }
+  const s = String(v ?? '').trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  const m = s.match(MONTH_RE);
+  if (m) return m[3] + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0');
+  return '';
+}
+const num = v => { const n = Number(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : 0; };
+// Membaca sheet "Recap By SKU", hanya departemen DELICA
+function parseRcv(wb){
+  const name = wb.SheetNames.find(n => /^recap by sku$/i.test(n.trim())) || wb.SheetNames[0];
+  const grid = XLSX.utils.sheet_to_json(wb.Sheets[name], { header:1, raw:true, defval:'' });
+  const hi = grid.findIndex(r => r.some(c => String(c).trim().toUpperCase() === 'RECEIVED DATE'));
+  if (hi < 0) throw new Error('Judul kolom RECEIVED DATE tidak ditemukan. Pastikan ini file RCV DAILY (sheet Recap By SKU).');
+  const head = grid[hi].map(c => String(c).trim().toUpperCase());
+  const col = n => head.indexOf(n);
+  const need = ['RECEIVED DATE','ORDER DATE','DIVISION DESCRIPTION','PO NO','SHORT SKU','ITEM DESCRIPTION','SUPPLIER NAME','QUANTITY (ORDER)','QUANTITY (RCV)'];
+  const miss = need.filter(n => col(n) < 0);
+  if (miss.length) throw new Error('Kolom tidak ditemukan: ' + miss.join(', '));
+  const iR = col('RECEIVING'), iV = col('VERIFIKASI');
+  const rows = [], dates = new Set();
+  grid.slice(hi + 1).forEach(r => {
+    if (String(r[col('DIVISION DESCRIPTION')]).trim().toUpperCase() !== 'DELICA') return;
+    const d = toISO(r[col('RECEIVED DATE')]);
+    if (!d) return;
+    dates.add(d);
+    rows.push([toISO(r[col('ORDER DATE')]), String(r[col('PO NO')]).trim(), String(r[col('SHORT SKU')]).trim(),
+      String(r[col('ITEM DESCRIPTION')]).trim(), String(r[col('SUPPLIER NAME')]).trim(),
+      num(r[col('QUANTITY (ORDER)')]), num(r[col('QUANTITY (RCV)')]),
+      iR >= 0 ? String(r[iR]).trim() : '', iV >= 0 ? String(r[iV]).trim() : '']);
+  });
+  if (!rows.length) throw new Error('Tidak ada baris departemen DELICA di file ini.');
+  if (dates.size > 1) throw new Error('File berisi lebih dari satu tanggal terima (' + [...dates].sort().join(', ') + '). Upload file satu hari saja.');
+  return { date: [...dates][0], rows };
+}
+function upMsg(t, cls){ const m = $('#upMsg'); m.textContent = t || ''; m.className = 'msg' + (cls ? ' ' + cls : ''); }
+function resetUp(){ U.rows = null; U.date = ''; $('#upPrev').innerHTML = ''; $('#upSend').disabled = true; upMsg(''); }
+$('#upBtn').onclick = () => { resetUp(); $('#upFile').value = ''; $('#upDlg').showModal(); };
+$('#upCancel').onclick = () => { if (!U.busy) $('#upDlg').close(); };
+$('#upDlg').addEventListener('cancel', e => { if (U.busy) e.preventDefault(); });
+$('#upFile').addEventListener('change', async e => {
+  resetUp();
+  const f = e.target.files[0]; if (!f) return;
+  try{
+    if (typeof XLSX === 'undefined') throw new Error('Pembaca Excel belum termuat. Periksa internet lalu muat ulang halaman.');
+    const wb = XLSX.read(await f.arrayBuffer(), { type:'array' });
+    const r = parseRcv(wb);
+    U.rows = r.rows; U.date = r.date;
+    const items = r.rows.map(a => ({ supplier:a[4], po:a[1], qOrder:a[5], qRcv:a[6], name:a[3] }));
+    const g = groupItems(items), pos = g.flatMap(x => x.pos);
+    const bad = items.filter(o => itemStatus(o) !== 'ok');
+    $('#upPrev').innerHTML = '<div class="prev"><b>' + esc(dateLabel(r.date)) + '</b><br>' + r.rows.length + ' barang, ' + pos.length + ' PO, ' + g.length + ' supplier (Delica)<br>' +
+      pos.filter(p => p.status === 'short').length + ' PO kurang kirim, ' + pos.filter(p => p.status === 'none').length + ' PO tidak datang' +
+      (bad.length ? '<ul>' + bad.slice(0, 8).map(o => '<li>' + esc(o.name) + ': ' + fmt(o.qRcv) + ' dari ' + fmt(o.qOrder) + '</li>').join('') + (bad.length > 8 ? '<li>dan ' + (bad.length - 8) + ' lainnya</li>' : '') + '</ul>' : '') + '</div>';
+    $('#upSend').disabled = false;
+  }catch(err){ upMsg(err.message || String(err), 'err'); }
+});
+$('#upSend').onclick = async () => {
+  if (U.busy || !U.rows) return;
+  const pin = $('#upPin').value.trim();
+  if (!pin){ upMsg('Masukkan kunci admin dulu.', 'err'); return; }
+  U.busy = true; $('#upSend').disabled = true; $('#upCancel').disabled = true;     // dikunci agar WhatsApp tidak terkirim dua kali
+  upMsg('Mengupload dan mengirim ke WhatsApp…');
+  try{
+    const r = await call('kedUpload', pin, U.date, U.rows);
+    const wa = r.wa === 'terkirim' ? 'Ringkasan sudah dikirim ke WhatsApp.' : 'Data tersimpan, tetapi WhatsApp gagal: ' + (r.waError || 'tidak diketahui');
+    upMsg('Berhasil: ' + r.saved + ' barang, ' + r.po + ' PO tersimpan. ' + wa, r.wa === 'terkirim' ? 'okk' : 'err');
+    U.rows = null;
+    await loadDates(U.date);
+  }catch(err){
+    upMsg(err.message || String(err), 'err');
+    if (!/sudah pernah|salah/.test(err.message || '')) $('#upSend').disabled = !U.rows;
+    else if (/salah/.test(err.message || '')) $('#upSend').disabled = !U.rows;
+  }
+  U.busy = false; $('#upCancel').disabled = false;
+};
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.loaded && !U.busy) loadDates(S.date); });
+renderChips();
+loadDates();
+</script>
+</body>
+</html>
