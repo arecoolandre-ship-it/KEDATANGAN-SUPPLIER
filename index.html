@@ -316,7 +316,8 @@ $('#upSend').onclick = async () => {
   try{
     const r = await call('kedUpload', pin, U.date, U.rows);
     const wa = r.wa === 'terkirim' ? 'Ringkasan sudah dikirim ke WhatsApp.' : 'Data tersimpan, tetapi WhatsApp gagal: ' + (r.waError || 'tidak diketahui');
-    upMsg('Berhasil: ' + r.saved + ' barang, ' + r.po + ' PO tersimpan. ' + wa, r.wa === 'terkirim' ? 'okk' : 'err');
+    const mk = r.masuk ? (r.masuk.error ? ' Barang masuk gagal dicatat: ' + r.masuk.error : ' Barang masuk: ' + r.masuk.dicatat + ' barang dicatat, ' + r.masuk.dilewati + ' tidak ada di daftar stok.') : '';
+    upMsg('Berhasil: ' + r.saved + ' barang, ' + r.po + ' PO tersimpan. ' + wa + mk, r.wa === 'terkirim' && !(r.masuk && r.masuk.error) ? 'okk' : 'err');
     U.rows = null;
     await loadDates(U.date);
   }catch(err){
